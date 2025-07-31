@@ -213,9 +213,12 @@ public sealed class FirefoxDriverService : DriverService
             // Initialize the log writer
             logWriter = new StreamWriter(this.LogPath, append: true) { AutoFlush = true };
 
-            // Configure process to redirect output
-            eventArgs.DriverServiceProcessStartInfo.RedirectStandardOutput = true;
-            eventArgs.DriverServiceProcessStartInfo.RedirectStandardError = true;
+            // LogToConsole and LogPath are mutually exclusive, therefore we redirect log output.
+            if (this.LogToConsole)
+            {
+                eventArgs.DriverServiceProcessStartInfo.RedirectStandardOutput = true;
+                eventArgs.DriverServiceProcessStartInfo.RedirectStandardError = true;
+            }
         }
 
         base.OnDriverProcessStarting(eventArgs);
